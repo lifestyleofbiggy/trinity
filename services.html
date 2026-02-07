@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trinity Healthcare Talent Services - Services</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="./trinitylogo.jpg" type="image/png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      :root {
+        --accent-gold: #d4af37;
+        --light-gold: #f4e4a6;
+        --dark-bg: #0a0a0a;
+        --card-bg: #1a1a1a;
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--dark-bg);
+        color: #f5f5f5;
+        overflow-x: hidden;
+      }
+
+      /* Premium Preloader */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--dark-bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+      }
+
+      .preloader-logo {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        margin-bottom: 40px;
+      }
+
+      .logo-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-top: 2px solid var(--accent-gold);
+        border-radius: 50%;
+        animation: spin 2s linear infinite;
+      }
+
+      .logo-ring:nth-child(2) {
+        width: 80%;
+        height: 80%;
+        border-top: 2px solid var(--light-gold);
+        animation-delay: 0.3s;
+      }
+
+      .logo-ring:nth-child(3) {
+        width: 60%;
+        height: 60%;
+        border-top: 2px solid rgba(212, 175, 55, 0.5);
+        animation-delay: 0.6s;
+      }
+
+      .preloader-logo img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        z-index: 2;
+      }
+
+      @keyframes spin {
+        0% { transform: translate(-50%, -50%) rotate(0deg); }
+        100% { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+
+      .preloader-text {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .preloader-text h1 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        letter-spacing: 4px;
+        margin-bottom: 10px;
+        color: #fff;
+        text-transform: uppercase;
+      }
+
+      .preloader-text p {
+        font-size: 1rem;
+        letter-spacing: 6px;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+      }
+
+      .progress-bar {
+        width: 300px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        animation: loading 2s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+      }
+
+      @keyframes loading {
+        0% { width: 0%; left: 0%; }
+        50% { width: 100%; left: 0%; }
+        100% { width: 0%; left: 100%; }
+      }
+
+      /* Premium Enhancements */
+      .bg-black-transperent {
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, var(--accent-gold) 0%, var(--light-gold) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, var(--accent-gold) 0%, var(--light-gold) 100%);
+        color: var(--dark-bg);
+        padding: 16px 36px;
+        border-radius: 0;
+        font-weight: 500;
+        letter-spacing: 1px;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.7s ease;
+      }
+
+      .btn-gold:hover::before {
+        left: 100%;
+      }
+
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+      }
+
+      .section-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+        margin: 80px auto;
+        width: 80%;
+      }
+
+      .premium-card {
+        background: var(--card-bg);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        border-radius: 0;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+      }
+
+      .premium-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        transform: scaleX(0);
+        transition: transform 0.6s ease;
+      }
+
+      .premium-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .premium-card:hover {
+        border-color: rgba(212, 175, 55, 0.2);
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Navigation Refinements */
+      .nav-link {
+        position: relative;
+        padding: 8px 0;
+        color: #ccc;
+        text-decoration: none;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: var(--accent-gold);
+        transition: width 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: #fff;
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      /* Footer Refinements */
+      .footer-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+
+      .social-icon:hover {
+        border-color: var(--accent-gold);
+        transform: translateY(-2px);
+      }
+
+      /* Typography Refinements */
+      h1, h2, h3, h4, h5, h6 {
+        font-weight: 300;
+        letter-spacing: 1px;
+      }
+
+      p {
+        line-height: 1.8;
+        color: #ccc;
+      }
+
+      /* Pricing Popup Styles */
+      .pricing-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.9);
+        background: var(--card-bg);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+        border-radius: 0;
+        padding: 3rem;
+        width: 90%;
+        max-width: 600px;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+        z-index: 1000;
+        box-shadow: 0 40px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      .pricing-popup.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .pricing-popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+
+      .pricing-popup-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .pricing-popup-close {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        background: none;
+        border: none;
+        color: var(--accent-gold);
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.3s ease;
+        z-index: 1001;
+      }
+
+      .pricing-popup-close:hover {
+        color: var(--light-gold);
+      }
+
+      .popup-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        margin: 2rem 0;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .preloader-text h1 {
+          font-size: 1.8rem;
+        }
+        
+        .preloader-text p {
+          font-size: 0.8rem;
+          letter-spacing: 3px;
+        }
+
+        .pricing-popup {
+          padding: 2rem;
+          width: 95%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-logo">
+        <div class="logo-ring"></div>
+        <div class="logo-ring"></div>
+        <div class="logo-ring"></div>
+        <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo">
+      </div>
+      
+      <div class="preloader-text">
+        <h1>TRINITY HEALTHCARE</h1>
+        <p>TALENT SERVICES</p>
+      </div>
+      
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Pricing Popup Overlay -->
+    <div class="pricing-popup-overlay" id="pricingOverlay"></div>
+
+    <!-- Direct Hire Package Pricing Popup -->
+    <div class="pricing-popup" id="directPricing">
+      <button class="pricing-popup-close" onclick="closePricingPopup()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h3 class="text-2xl font-light gradient-text mb-8 text-center">
+        Our Pricing Structure
+      </h3>
+
+      <h4 class="text-xl font-medium gradient-text mb-6">
+        Direct Hire Package
+      </h4>
+
+      <div class="space-y-6 mb-8">
+        <div>
+          <h5 class="text-lg font-medium text-white mb-4">
+            Full-Time Roles
+          </h5>
+          <p class="text-gray-300">
+            10% of the candidate's first-year salary
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-lg font-medium text-white mb-4">
+            Part-Time Roles
+          </h5>
+          <p class="text-gray-300">
+            Fixed-rate fee based on the candidate's specialty and experience
+          </p>
+        </div>
+      </div>
+
+      <div class="popup-divider"></div>
+
+      <div class="text-center">
+        <h4 class="text-xl font-medium gradient-text mb-6">
+          Simple, Transparent, and Low-Risk
+        </h4>
+        <p class="text-gray-400 text-sm mb-4">
+          With every package, you only pay once your candidate officially
+          starts.
+        </p>
+        <p class="text-gray-400 text-sm">
+          No upfront costs, retainers, or subscription fees.
+        </p>
+      </div>
+    </div>
+
+    <!-- Standard Package Pricing Popup -->
+    <div class="pricing-popup" id="standardPricing">
+      <button class="pricing-popup-close" onclick="closePricingPopup()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h3 class="text-2xl font-light gradient-text mb-8 text-center">
+        Our Pricing Structure
+      </h3>
+
+      <h4 class="text-xl font-medium gradient-text mb-6">Standard Package</h4>
+
+      <div class="space-y-6 mb-8">
+        <div>
+          <h5 class="text-lg font-medium text-white mb-4">
+            Full-Time Roles
+          </h5>
+          <p class="text-gray-300">
+            15% of the candidate's first-year salary
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-lg font-medium text-white mb-4">
+            Part-Time Roles
+          </h5>
+          <p class="text-gray-300">
+            Fixed-rate fee based on the candidate's specialty and experience
+          </p>
+        </div>
+      </div>
+
+      <div class="popup-divider"></div>
+
+      <div class="text-center">
+        <h4 class="text-xl font-medium gradient-text mb-6">
+          Simple, Transparent, and Low-Risk
+        </h4>
+        <p class="text-gray-400 text-sm mb-4">
+          With every package, you only pay once your candidate officially
+          starts.
+        </p>
+        <p class="text-gray-400 text-sm">
+          No upfront costs, retainers, or subscription fees.
+        </p>
+      </div>
+    </div>
+
+    <!-- Premium Package Pricing Popup -->
+    <div class="pricing-popup" id="premiumPricing">
+      <button class="pricing-popup-close" onclick="closePricingPopup()">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h3 class="text-2xl font-light gradient-text mb-8 text-center">
+        Our Pricing Structure
+      </h3>
+
+      <h4 class="text-xl font-medium gradient-text mb-6">Premium Package</h4>
+
+      <div class="space-y-6 mb-8">
+        <div>
+          <h5 class="text-lg font-medium text-white mb-4">
+            Pricing Structure
+          </h5>
+          <p class="text-gray-300">
+            Based on the candidate's hourly rate with a custom markup to
+            reflect the advanced level of service and ongoing support.
+          </p>
+        </div>
+      </div>
+
+      <div class="popup-divider"></div>
+
+      <div class="text-center">
+        <h4 class="text-xl font-medium gradient-text mb-6">
+          Simple, Transparent, and Low-Risk
+        </h4>
+        <p class="text-gray-400 text-sm mb-4">
+          With every package, you only pay once your candidate officially
+          starts.
+        </p>
+        <p class="text-gray-400 text-sm">
+          No upfront costs, retainers, or subscription fees.
+        </p>
+      </div>
+    </div>
+
+    <!-- Enhanced Header -->
+    <header class="bg-black-transperent shadow-lg top-0 z-50 fixed w-full">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <a href="index.html" class="flex items-center gap-4">
+          <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo" class="w-14 h-14">
+          <div>
+            <!-- Added gradient-text class -->
+            <p class="text-lg font-light tracking-widest gradient-text">TRINITY HEALTHCARE</p>
+            <p class="text-sm font-light tracking-widest gradient-text">TALENT SERVICES</p>
+          </div>
+        </a>
+        
+        <div class="md:hidden">
+          <button id="menuToggle" class="text-gray-300 text-xl focus:outline-none">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="contact.html" class="btn-gold text-sm px-6 py-2">Get Started</a>
+        </nav>
+      </div>
+      
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden hidden px-6 py-4 bg-card-bg border-t border-gray-800">
+        <div class="flex flex-col space-y-4">
+          <a href="index.html" class="nav-link py-2">Home</a>
+          <a href="services.html" class="nav-link py-2">Services</a>
+          <a href="about.html" class="nav-link py-2">About Us</a>
+          <a href="faq.html" class="nav-link py-2">FAQ</a>
+          <a href="contact.html" class="nav-link py-2">Contact</a>
+          <a href="contact.html" class="btn-gold mt-4 text-center">Get Started</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- SERVICES PAGE SECTION -->
+    <section class="py-32 px-6 min-h-screen">
+      <div class="max-w-7xl mx-auto">
+        <!-- Hero Section -->
+        <div class="text-center mb-20" data-aos="fade-up">
+          <h2 class="text-4xl md:text-5xl font-light gradient-text mb-8">
+            Three Ways to Hire, One Goal: The Right Talent
+          </h2>
+          <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Every facility is different. Some want basic connections, others
+            want extra support, and some want us to handle it all. That's why we
+            offer three simple packages with one Mission = Find great Talent.
+          </p>
+        </div>
+
+        <!-- Packages Grid - Now 3 columns -->
+        <div class="grid md:grid-cols-3 gap-8 mb-20">
+          <!-- Direct Hire Package -->
+          <div
+            class="premium-card p-8 cursor-pointer"
+            data-aos="fade-right"
+            onclick="showPricingPopup('direct')"
+          >
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-light gradient-text mb-4">
+                Direct Hire Package
+              </h3>
+              <p class="text-lg text-gray-400 italic mb-6">
+                "Find and connect with the right candidates - quick and simple"
+              </p>
+            </div>
+
+            <p class="text-gray-300 mb-8 leading-relaxed">
+              Our Direct Hire Package gives you direct access to qualified
+              candidates without any extra bells and whistles. Ideal if you just
+              need us to find and connect talent - you handle the rest.
+            </p>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-medium text-white mb-6">
+                Key Features:
+              </h4>
+              <ul class="space-y-4 text-gray-300">
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span>No upfront cost</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span>Access to qualified candidates</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span>Simple, straightforward support</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span>Quick turnaround</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div
+              class="bg-gradient-to-r from-accent-gold/10 to-light-gold/5 p-6 border border-accent-gold/20 mt-auto"
+            >
+              <p class="text-gray-300 leading-relaxed">
+                <span class="font-medium text-white">Perfect for:</span> Facilities that
+                need help finding qualified candidates fast quickly.
+              </p>
+            </div>
+
+            <!-- Pricing Trigger Button -->
+            <div class="mt-8 text-center">
+              <button class="btn-gold w-full">
+                View Pricing Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Standard Package -->
+          <div
+            class="premium-card p-8 cursor-pointer"
+            data-aos="fade-up"
+            onclick="showPricingPopup('standard')"
+          >
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-light gradient-text mb-4">
+                Standard Package
+              </h3>
+              <p class="text-lg text-gray-400 italic mb-6">
+                "We find them. We screen them. We connect you."
+              </p>
+            </div>
+
+            <p class="text-gray-300 mb-8 leading-relaxed">
+              Sometimes, you just need a reliable partner to bring you the right
+              people. Our Standard Package does exactly that.
+            </p>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-medium text-white mb-6">
+                Here's how it works:
+              </h4>
+              <ul class="space-y-4 text-gray-300">
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span
+                    >We headhunt and source qualified Healthcare Professionals,
+                    with a main focus on Allied roles (CMAs, RBTs, PTs, OTs, EEG
+                    Techs, NMTs, RAD Techs, LCSWs and more)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span
+                    >Our screening process includes (national criminal record,
+                    sex offender registry, county-level records and additional
+                    screenings as needed)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-check text-green-400 mt-1 mr-4"></i>
+                  <span
+                    >We connect you directly with candidates who are ready to
+                    step in and start making an impact</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="bg-gradient-to-r from-accent-gold/10 to-light-gold/5 p-6 border border-accent-gold/20 mt-auto"
+            >
+              <p class="text-gray-300 leading-relaxed">
+                <span class="font-medium text-white">Perfect for:</span> Facilities that
+                want full control of payroll and benefits, but need a trusted
+                partner to deliver quality, vetted candidates.
+              </p>
+            </div>
+
+            <!-- Pricing Trigger Button -->
+            <div class="mt-8 text-center">
+              <button class="btn-gold w-full">
+                View Pricing Details
+              </button>
+            </div>
+          </div>
+
+          <!-- Premium Package -->
+          <div
+            class="premium-card p-8 cursor-pointer"
+            data-aos="fade-left"
+            onclick="showPricingPopup('premium')"
+          >
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-light gradient-text mb-4">
+                Premium Package
+              </h3>
+              <p class="text-lg text-gray-400 italic mb-6">
+                "You focus on schedules. We handle everything else."
+              </p>
+            </div>
+
+            <p class="text-gray-300 mb-8 leading-relaxed">
+              If you'd rather not think about the admin side of hiring, this is
+              your package.
+            </p>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-medium text-white mb-6">
+                Here's what it looks like:
+              </h4>
+              <ul class="space-y-4 text-gray-300">
+                <li class="flex items-start">
+                  <i class="fas fa-star text-accent-gold mt-1 mr-4"></i>
+                  <span>Candidate sourcing</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-star text-accent-gold mt-1 mr-4"></i>
+                  <span>Screening, and credentialing</span>
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-star text-accent-gold mt-1 mr-4"></i>
+                  <span
+                    >Payroll + Benefits management handled through our partner
+                    (EOR)</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-star text-accent-gold mt-1 mr-4"></i>
+                  <span
+                    >It allows for flexibility; it can be temporary, long term
+                    or travel contract</span
+                  >
+                </li>
+                <li class="flex items-start">
+                  <i class="fas fa-star text-accent-gold mt-1 mr-4"></i>
+                  <span>All you have to do is schedule your new hire</span>
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="bg-gradient-to-r from-accent-gold/15 to-light-gold/10 p-6 border border-accent-gold/30 mt-auto"
+            >
+              <p class="text-white font-medium text-lg mb-3">
+                Complete Hiring Solution
+              </p>
+              <p class="text-gray-300">
+                <span class="font-medium text-white">Perfect for:</span> Facilities that
+                want a stress-free hiring experience and more time to focus on
+                patient care.
+              </p>
+            </div>
+
+            <!-- Pricing Trigger Button -->
+            <div class="mt-8 text-center">
+              <button class="btn-gold w-full">
+                View Pricing Details
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing CTA -->
+        <div
+          class="text-center bg-gradient-to-r from-accent-gold/10 to-light-gold/5 rounded-0 p-12 border border-accent-gold/20"
+          data-aos="zoom-in"
+        >
+          <h3 class="text-3xl font-light gradient-text mb-8">
+            Your Peace of Mind is Our Priority
+          </h3>
+          <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+            At the end of the day, whether you choose Direct Hire, Standard, or
+            Premium, you're getting more than a candidate. You're getting peace
+            of mind.
+          </p>
+          <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed">
+            Standard and Premium packages include a one-year best-effort
+            replacement support if the candidate leaves within the first year.
+          </p>
+          <a
+            href="contact.html"
+            class="btn-gold text-lg"
+          >
+            Talk to Us About Hiring
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Enhanced Footer -->
+    <footer class="py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <!-- Brand -->
+          <div>
+            <div class="flex items-center gap-4 mb-8">
+              <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo" class="w-16 h-16">
+              <div>
+                <!-- Added gradient-text class -->
+                <p class="text-lg font-light tracking-widest gradient-text">TRINITY HEALTHCARE</p>
+                <p class="text-sm font-light tracking-widest gradient-text">TALENT SERVICES</p>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-8">
+              Premium healthcare staffing and talent acquisition services for distinguished medical facilities.
+            </p>
+            <div class="flex space-x-3">
+              <a href="#" class="social-icon">
+                <i class="fab fa-linkedin-in text-gray-400"></i>
+              </a>
+              <a href="#" class="social-icon">
+                <i class="fab fa-twitter text-gray-400"></i>
+              </a>
+              <a href="#" class="social-icon">
+                <i class="fab fa-instagram text-gray-400"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div>
+            <h4 class="text-sm font-medium tracking-widest text-white mb-8">NAVIGATION</h4>
+            <div class="space-y-4">
+              <a href="index.html" class="nav-link block">Home</a>
+              <a href="services.html" class="nav-link block">Services</a>
+              <a href="about.html" class="nav-link block">About</a>
+              <a href="faq.html" class="nav-link block">FAQ</a>
+              <a href="contact.html" class="nav-link block">Contact</a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h4 class="text-sm font-medium tracking-widest text-white mb-8">CONTACT</h4>
+            <div class="space-y-4">
+              <p class="text-gray-400 text-sm">Indianapolis, IN</p>
+              <p class="text-gray-400 text-sm">United States</p>
+              <a href="mailto:info@trinity-hts.com" class="text-gray-400 text-sm hover:text-accent-gold transition-colors">
+                info@trinity-hts.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <h4 class="text-sm font-medium tracking-widest text-white mb-8">NEWSLETTER</h4>
+            <p class="text-gray-400 text-sm mb-6">Subscribe for industry insights and updates.</p>
+            <form class="space-y-4">
+              <input type="email" 
+                     placeholder="Email address" 
+                     class="w-full px-4 py-3 bg-gray-900 border border-gray-800 text-white placeholder-gray-500 focus:outline-none focus:border-accent-gold transition-colors">
+              <button type="submit" class="btn-gold w-full">
+                Subscribe
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-divider my-12"></div>
+        
+        <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
+          <p class="text-gray-500 text-sm text-center lg:text-left">
+            © 2025 Trinity Healthcare Talent Services. All rights reserved.
+          </p>
+          <div class="flex gap-6">
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Privacy</a>
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Terms</a>
+            <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Accessibility</a>
+          </div>
+          <p class="text-gray-500 text-sm text-center lg:text-left">
+            Developed by <a href="https://ayorindetumininu.github.io/astroman.com/" class="text-gray-400 hover:text-accent-gold transition-colors">ASTRO-TECH</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Premium Preloader
+      window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        setTimeout(function() {
+          preloader.style.opacity = '0';
+          preloader.style.visibility = 'hidden';
+          setTimeout(function() {
+            preloader.style.display = 'none';
+          }, 800);
+        }, 1800);
+      });
+
+      // Initialize AOS
+      AOS.init({
+        duration: 1200,
+        once: true,
+        offset: 100,
+        easing: 'ease-out-cubic'
+      });
+
+      // Mobile menu
+      document.getElementById('menuToggle').addEventListener('click', function() {
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Pricing Popup Functionality
+      function showPricingPopup(type) {
+        const overlay = document.getElementById('pricingOverlay');
+        const popup = document.getElementById(type + 'Pricing');
+
+        // Close any open popups first
+        closePricingPopup();
+
+        // Show the selected popup
+        overlay.classList.add('active');
+        popup.classList.add('active');
+
+        // Prevent body scroll
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closePricingPopup() {
+        const overlay = document.getElementById('pricingOverlay');
+        const popups = document.querySelectorAll('.pricing-popup');
+
+        overlay.classList.remove('active');
+        popups.forEach((popup) => {
+          popup.classList.remove('active');
+        });
+
+        // Restore body scroll
+        document.body.style.overflow = 'auto';
+      }
+
+      // Close popup when clicking overlay
+      document.getElementById('pricingOverlay').addEventListener('click', function(e) {
+        if (e.target === this) {
+          closePricingPopup();
+        }
+      });
+
+      // Close popup with Escape key
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          closePricingPopup();
+        }
+      });
+
+      // Add scroll effect to header
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+          header.style.background = 'rgba(10, 10, 10, 0.98)';
+        } else {
+          header.style.background = 'rgba(10, 10, 10, 0.95)';
+        }
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', function(e) {
+          if (this.getAttribute('href') === '#') return;
+
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start',
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

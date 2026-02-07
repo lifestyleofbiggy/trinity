@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinity Healthcare Talent Services - FAQ</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="./trinitylogo.jpg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+      crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root {
+      --accent-gold: #d4af37;
+      --light-gold: #f4e4a6;
+      --dark-bg: #0a0a0a;
+      --card-bg: #1a1a1a;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--dark-bg);
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    /* Premium Preloader */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--dark-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    .preloader-logo {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 40px;
+    }
+
+    .logo-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      border: 2px solid transparent;
+      border-top: 2px solid var(--accent-gold);
+      border-radius: 50%;
+      animation: spin 2s linear infinite;
+    }
+
+    .logo-ring:nth-child(2) {
+      width: 80%;
+      height: 80%;
+      border-top: 2px solid var(--light-gold);
+      animation-delay: 0.3s;
+    }
+
+    .logo-ring:nth-child(3) {
+      width: 60%;
+      height: 60%;
+      border-top: 2px solid rgba(212, 175, 55, 0.5);
+      animation-delay: 0.6s;
+    }
+
+    .preloader-logo img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      z-index: 2;
+    }
+
+    @keyframes spin {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .preloader-text {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .preloader-text h1 {
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    .preloader-text p {
+      font-size: 1rem;
+      letter-spacing: 6px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+    }
+
+    .progress-bar {
+      width: 300px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      animation: loading 2s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+    }
+
+    @keyframes loading {
+      0% { width: 0%; left: 0%; }
+      50% { width: 100%; left: 0%; }
+      100% { width: 0%; left: 100%; }
+    }
+
+    /* Premium Enhancements */
+    .bg-black-transperent {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--light-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--accent-gold) 0%, var(--light-gold) 100%);
+      color: var(--dark-bg);
+      padding: 16px 36px;
+      border-radius: 0;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.7s ease;
+    }
+
+    .btn-gold:hover::before {
+      left: 100%;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+      margin: 80px auto;
+      width: 80%;
+    }
+
+    .premium-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 0;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .premium-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      transform: scaleX(0);
+      transition: transform 0.6s ease;
+    }
+
+    .premium-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .premium-card:hover {
+      border-color: rgba(212, 175, 55, 0.2);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Navigation Refinements */
+    .nav-link {
+      position: relative;
+      padding: 8px 0;
+      color: #ccc;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-gold);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Footer Refinements */
+    .footer-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+    }
+
+    .social-icon {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-icon:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    /* Typography Refinements */
+    h1, h2, h3, h4, h5, h6 {
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    p {
+      line-height: 1.8;
+      color: #ccc;
+    }
+
+    /* FAQ Styles */
+    .faq-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.1);
+      border-radius: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      margin-bottom: 1rem;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(212, 175, 55, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .faq-question {
+      padding: 2rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .faq-question:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .faq-answer {
+      padding: 0 2rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+
+    .faq-answer.active {
+      padding: 0 2rem 2rem 2rem;
+      max-height: 2000px;
+    }
+
+    .faq-icon {
+      transition: transform 0.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    /* Allied Health Slideshow */
+    .allied-swiper {
+      height: 500px;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: 0 40px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .allied-slide {
+      position: relative;
+      height: 100%;
+    }
+
+    .allied-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(10, 10, 10, 0.95));
+      padding: 3rem;
+      color: white;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: var(--dark-bg);
+      padding: 0.5rem 1.5rem;
+      border-radius: 0;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+    }
+
+    /* Package Badges */
+    .package-badge {
+      display: inline-block;
+      padding: 0.5rem 1.25rem;
+      border-radius: 0;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .badge-direct {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      color: #064e3b;
+    }
+    
+    .badge-standard {
+      background: linear-gradient(135deg, var(--accent-gold), var(--light-gold));
+      color: var(--dark-bg);
+    }
+    
+    .badge-premium {
+      background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+      color: #4c1d95;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(10, 10, 10, 0.9) 0%, rgba(26, 26, 26, 0.7) 100%);
+    }
+
+    /* Swiper Customizations */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: var(--accent-gold);
+      width: 60px;
+      height: 60px;
+      background: rgba(10, 10, 10, 0.5);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
+      font-size: 20px;
+    }
+
+    .swiper-pagination-bullet {
+      background: var(--accent-gold);
+      opacity: 0.5;
+    }
+
+    .swiper-pagination-bullet-active {
+      opacity: 1;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .preloader-text h1 {
+        font-size: 1.8rem;
+      }
+      
+      .preloader-text p {
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+      }
+      
+      .allied-swiper {
+        height: 400px;
+      }
+      
+      .faq-question {
+        padding: 1.5rem;
+      }
+      
+      .faq-answer.active {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+      }
+
+      .slide-content {
+        padding: 2rem;
+      }
+
+      .hero-section {
+        min-height: 40vh;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .preloader,
+      .swiper-button-next,
+      .swiper-button-prev,
+      .swiper-pagination {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Premium Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">
+      <div class="logo-ring"></div>
+      <div class="logo-ring"></div>
+      <div class="logo-ring"></div>
+      <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo">
+    </div>
+    
+    <div class="preloader-text">
+      <h1>TRINITY HEALTHCARE</h1>
+      <p>TALENT SERVICES</p>
+    </div>
+    
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- Enhanced Header -->
+  <header class="bg-black-transperent shadow-lg top-0 z-50 fixed w-full">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center gap-4">
+        <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo" class="w-14 h-14">
+        <div>
+          <!-- Added gradient-text class -->
+          <p class="text-lg font-light tracking-widest gradient-text">TRINITY HEALTHCARE</p>
+          <p class="text-sm font-light tracking-widest gradient-text">TALENT SERVICES</p>
+        </div>
+      </a>
+      
+      <div class="md:hidden">
+        <button id="menuToggle" class="text-gray-300 text-xl focus:outline-none">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="faq.html" class="nav-link">FAQ</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="contact.html" class="btn-gold text-sm px-6 py-2">Get Started</a>
+      </nav>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-6 py-4 bg-card-bg border-t border-gray-800">
+      <div class="flex flex-col space-y-4">
+        <a href="index.html" class="nav-link py-2">Home</a>
+        <a href="services.html" class="nav-link py-2">Services</a>
+        <a href="about.html" class="nav-link py-2">About Us</a>
+        <a href="faq.html" class="nav-link py-2">FAQ</a>
+        <a href="contact.html" class="nav-link py-2">Contact</a>
+        <a href="contact.html" class="btn-gold mt-4 text-center">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FAQ Hero Section -->
+  <section class="hero-section pt-16">
+    <div class="relative w-full h-full">
+      <div class="hero-overlay"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-6 py-20">
+        <div class="text-center" data-aos="fade-up">
+          <h1 class="text-4xl md:text-5xl font-light gradient-text mb-6">
+            Frequently Asked Questions
+          </h1>
+          <p class="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Find answers to common questions about our healthcare staffing services, processes, and how we can support your organization.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Allied Health Professionals Slideshow -->
+  <section class="py-12 px-6 mb-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-3xl font-light gradient-text mb-4">Our Allied Health Specialties</h2>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
+          We specialize in connecting facilities with qualified allied health professionals across various specialties.
+        </p>
+      </div>
+
+      <div class="allied-swiper swiper" data-aos="fade-up">
+        <div class="swiper-wrapper">
+          <!-- Slide 1: Physical Therapists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?q=80&w=1170&auto=format&fit=crop" alt="Physical Therapist assisting patient">
+            <div class="slide-content">
+              <span class="role-badge">Physical Therapists</span>
+              <h3 class="text-2xl font-light text-white mb-2">PTs & PTAs</h3>
+              <p class="text-gray-300">Helping patients restore movement and function through therapeutic exercises</p>
+            </div>
+          </div>
+          
+          <!-- Slide 2: Occupational Therapists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=1170&auto=format&fit=crop" alt="Occupational Therapist working with patient">
+            <div class="slide-content">
+              <span class="role-badge">Occupational Therapists</span>
+              <h3 class="text-2xl font-light text-white mb-2">OTs & COTAs</h3>
+              <p class="text-gray-300">Enabling patients to perform daily living and work tasks independently</p>
+            </div>
+          </div>
+          
+          <!-- Slide 3: Respiratory Therapists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=1170&auto=format&fit=crop" alt="Respiratory Therapist with equipment">
+            <div class="slide-content">
+              <span class="role-badge">Respiratory Therapists</span>
+              <h3 class="text-2xl font-light text-white mb-2">RTs</h3>
+              <p class="text-gray-300">Managing breathing treatments and ventilator support for patients</p>
+            </div>
+          </div>
+          
+          <!-- Slide 4: Radiology Technologists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?q=80&w=1169&auto=format&fit=crop" alt="Radiology Technologist operating equipment">
+            <div class="slide-content">
+              <span class="role-badge">Radiology Technologists</span>
+              <h3 class="text-2xl font-light text-white mb-2">RAD Techs</h3>
+              <p class="text-gray-300">Operating advanced imaging equipment for accurate diagnoses</p>
+            </div>
+          </div>
+          
+          <!-- Slide 5: Surgical Technologists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?q=80&w=1170&auto=format&fit=crop" alt="Surgical Technologist preparing instruments">
+            <div class="slide-content">
+              <span class="role-badge">Surgical Technologists</span>
+              <h3 class="text-2xl font-light text-white mb-2">Surgical Techs</h3>
+              <p class="text-gray-300">Assisting surgeons and maintaining sterile fields in operating rooms</p>
+            </div>
+          </div>
+          
+          <!-- Slide 6: Speech Language Pathologists -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?q=80&w=1287&auto=format&fit=crop" alt="Speech Language Pathologist with patient">
+            <div class="slide-content">
+              <span class="role-badge">Speech Language Pathologists</span>
+              <h3 class="text-2xl font-light text-white mb-2">SLPs</h3>
+              <p class="text-gray-300">Treating communication, speech, and swallowing disorders</p>
+            </div>
+          </div>
+          
+          <!-- Slide 7: Medical Assistants -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?q=80&w=1169&auto=format&fit=crop" alt="Medical Assistant taking vitals">
+            <div class="slide-content">
+              <span class="role-badge">Medical Assistants</span>
+              <h3 class="text-2xl font-light text-white mb-2">CMAs</h3>
+              <p class="text-gray-300">Assisting physicians with clinical procedures and patient care</p>
+            </div>
+          </div>
+          
+          <!-- Slide 8: EEG Technicians -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1074&auto=format&fit=crop" alt="EEG Technician performing test">
+            <div class="slide-content">
+              <span class="role-badge">EEG Technicians</span>
+              <h3 class="text-2xl font-light text-white mb-2">EEG Techs</h3>
+              <p class="text-gray-300">Conducting electroencephalograms to monitor brain activity</p>
+            </div>
+          </div>
+          
+          <!-- Slide 9: Medical Laboratory Technicians -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=1167&auto=format&fit=crop" alt="Medical Laboratory Technician analyzing samples">
+            <div class="slide-content">
+              <span class="role-badge">Medical Lab Technicians</span>
+              <h3 class="text-2xl font-light text-white mb-2">MLTs</h3>
+              <p class="text-gray-300">Analyzing lab samples for accurate medical diagnoses</p>
+            </div>
+          </div>
+          
+          <!-- Slide 10: Pharmacy Technicians -->
+          <div class="swiper-slide allied-slide">
+            <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?q=80&w=1074&auto=format&fit=crop" alt="Pharmacy Technician preparing medications">
+            <div class="slide-content">
+              <span class="role-badge">Pharmacy Technicians</span>
+              <h3 class="text-2xl font-light text-white mb-2">Pharmacy Techs</h3>
+              <p class="text-gray-300">Assisting pharmacists with medication preparation and dispensing</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- FAQ Section -->
+  <section class="py-12 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="space-y-6">
+        <!-- FAQ 1 -->
+        <div class="faq-item" data-aos="fade-up">
+          <div class="faq-question" onclick="toggleFAQ(1)">
+            <h3 class="text-xl font-medium text-white">1. What does Trinity Healthcare Talent Services specialize in?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-1">
+            <div class="space-y-4 text-gray-300">
+              <p><strong>Our primary specialty is allied-health staffing</strong>, connecting facilities with qualified therapists, technicians, technologists, and other allied professionals.</p>
+              <p>While allied health is our main focus, we also support a broader range of healthcare and administrative roles as needed by our clients.</p>
+              <div class="mt-6 p-6 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 border border-accent-gold/20">
+                <p class="font-medium gradient-text">Specialties Include:</p>
+                <ul class="list-disc pl-5 mt-4 space-y-2">
+                  <li>Physical, Occupational, and Speech Therapists</li>
+                  <li>Respiratory Therapists</li>
+                  <li>Radiology & Imaging Technologists</li>
+                  <li>Surgical Technologists</li>
+                  <li>Medical Technologists</li>
+                  <li>Behavioral Health Technicians</li>
+                  <li>Medical Assistants</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+          <div class="faq-question" onclick="toggleFAQ(2)">
+            <h3 class="text-xl font-medium text-white">2. What type of staffing services do you offer?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-2">
+            <div class="space-y-6 text-gray-300">
+              <p>Trinity HTS uses a headhunter/talent services model, proactively sourcing candidates and leveraging job boards to reach additional talent. We offer three main packages:</p>
+              
+              <div class="grid md:grid-cols-3 gap-6">
+                <!-- Direct Hire Package -->
+                <div class="bg-green-900/20 p-6 border border-green-500/30">
+                  <div class="package-badge badge-direct">DIRECT HIRE</div>
+                  <h4 class="font-medium text-green-300 text-lg mb-4">Direct Hire Package</h4>
+                  <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                      <i class="fas fa-bolt text-green-400 mt-1 mr-3"></i>
+                      <span>Quick candidate connection</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-bolt text-green-400 mt-1 mr-3"></i>
+                      <span>Basic screening & vetting</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-bolt text-green-400 mt-1 mr-3"></i>
+                      <span>No upfront fees</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-bolt text-green-400 mt-1 mr-3"></i>
+                      <span>Simple flat fee structure</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <!-- Standard Package -->
+                <div class="bg-gradient-to-r from-accent-gold/15 to-light-gold/10 p-6 border border-accent-gold/30">
+                  <div class="package-badge badge-standard">STANDARD</div>
+                  <h4 class="font-medium gradient-text text-lg mb-4">Standard Package</h4>
+                  <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                      <span>Source, screen, and vet candidates</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                      <span>Verify credentials and compliance</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                      <span>Coordinate interviews and onboarding</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-check text-green-400 mt-1 mr-3"></i>
+                      <span>No upfront fees — pay only when the candidate starts</span>
+                    </li>
+                  </ul>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="bg-purple-900/20 p-6 border border-purple-500/40">
+                  <div class="package-badge badge-premium">PREMIUM</div>
+                  <h4 class="font-medium text-purple-300 text-lg mb-4">Premium Package</h4>
+                  <ul class="space-y-3 text-sm">
+                    <li class="flex items-start">
+                      <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                      <span>Includes all Standard services</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                      <span>We handle payroll, benefits, and placement</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                      <span>Short-term, long-term, or travel placements</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                      <span>Dedicated recruiter for your staffing needs</span>
+                    </li>
+                    <li class="flex items-start">
+                      <i class="fas fa-star text-yellow-400 mt-1 mr-3"></i>
+                      <span>Replacement support</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div class="mt-6 p-6 bg-blue-900/30 rounded-0 border border-blue-500/30">
+                <p class="gradient-text font-medium">Note:</p>
+                <p class="mt-2">Pricing for all packages is available on our <a href="services.html" class="gradient-text underline hover:opacity-80">Services page</a>. Once the candidate starts, fees are invoiced directly to the client weekly and must be paid before the deadline.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+          <div class="faq-question" onclick="toggleFAQ(3)">
+            <h3 class="text-xl font-medium text-white">3. Do you offer travel and contract staffing?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-3">
+            <div class="space-y-4 text-gray-300">
+              <p><strong>Yes.</strong> Trinity HTS supports short-term, long-term, and travel assignments nationwide for allied health and other healthcare roles.</p>
+              <div class="flex flex-wrap gap-4 mt-6">
+                <div class="flex items-center gap-3 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 px-6 py-3 border border-accent-gold/20">
+                  <i class="fas fa-clock text-accent-gold"></i>
+                  <span>Short-term assignments (13 weeks)</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 px-6 py-3 border border-accent-gold/20">
+                  <i class="fas fa-calendar-alt text-accent-gold"></i>
+                  <span>Long-term contracts (6+ months)</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 px-6 py-3 border border-accent-gold/20">
+                  <i class="fas fa-plane text-accent-gold"></i>
+                  <span>Travel placements nationwide</span>
+                </div>
+                <div class="flex items-center gap-3 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 px-6 py-3 border border-accent-gold/20">
+                  <i class="fas fa-exchange-alt text-accent-gold"></i>
+                  <span>Contract-to-hire options</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+          <div class="faq-question" onclick="toggleFAQ(4)">
+            <h3 class="text-xl font-medium text-white">4. What types of roles can Trinity HTS help fill?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-4">
+            <div class="space-y-8 text-gray-300">
+              <!-- Allied Health Roles -->
+              <div>
+                <h4 class="font-medium gradient-text text-lg mb-4">Allied Health (Primary Focus):</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-user-md text-accent-gold"></i>
+                    <span>PT, OT, SLP Therapists</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-user-nurse text-accent-gold"></i>
+                    <span>COTAs & PTAs</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-lungs text-accent-gold"></i>
+                    <span>Respiratory Therapists (RTs)</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-x-ray text-accent-gold"></i>
+                    <span>Radiology & Imaging Techs</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-syringe text-accent-gold"></i>
+                    <span>Surgical Technologists</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-flask text-accent-gold"></i>
+                    <span>Medical Technologists</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-brain text-accent-gold"></i>
+                    <span>EEG Technicians</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-stethoscope text-accent-gold"></i>
+                    <span>Certified Medical Assistants (CMAs)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Additional Healthcare Roles -->
+              <div>
+                <h4 class="font-medium gradient-text text-lg mb-4">Additional Healthcare Roles:</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-user-nurse text-accent-gold"></i>
+                    <span>RNs, LPNs, CNAs</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-home text-accent-gold"></i>
+                    <span>Home Health Aides</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-comments text-accent-gold"></i>
+                    <span>Behavioral Health Clinicians</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-user-md text-accent-gold"></i>
+                    <span>Physician Assistants</span>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Administrative Roles -->
+              <div>
+                <h4 class="font-medium gradient-text text-lg mb-4">Administrative & Support Roles:</h4>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-desktop text-accent-gold"></i>
+                    <span>Medical Office Support</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-file-invoice-dollar text-accent-gold"></i>
+                    <span>Medical Billing Specialists</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-building text-accent-gold"></i>
+                    <span>Practice Administrators</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <i class="fas fa-users text-accent-gold"></i>
+                    <span>HR Coordinators</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+          <div class="faq-question" onclick="toggleFAQ(5)">
+            <h3 class="text-xl font-medium text-white">5. What does your screening and credentialing process include?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-5">
+            <div class="space-y-6 text-gray-300">
+              <p>Our comprehensive screening process ensures all candidates arrive fully credentialed and compliant:</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-shield-alt text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">National criminal background check</p>
+                    <p class="text-sm text-gray-400 mt-1">Comprehensive nationwide verification</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-exclamation-triangle text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">Sex offender registry check</p>
+                    <p class="text-sm text-gray-400 mt-1">Multi-state registry verification</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-search text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">County-level criminal search</p>
+                    <p class="text-sm text-gray-400 mt-1">Local jurisdiction verification</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-file-certificate text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">License and certification verification</p>
+                    <p class="text-sm text-gray-400 mt-1">State board validation</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-graduation-cap text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">Education verification</p>
+                    <p class="text-sm text-gray-400 mt-1">Degree and training confirmation</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4">
+                  <i class="fas fa-history text-accent-gold mt-1"></i>
+                  <div>
+                    <p class="font-medium text-white">Employment history verification</p>
+                    <p class="text-sm text-gray-400 mt-1">Previous work experience check</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-6 p-6 bg-green-900/20 border border-green-500/30">
+                <p class="text-green-300 font-medium flex items-center gap-3">
+                  <i class="fas fa-check-circle"></i>
+                  Candidates arrive fully credentialed and compliant
+                </p>
+                <p class="text-sm text-green-200 mt-3">Additional screenings are conducted as needed based on specific role requirements and facility needs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
+          <div class="faq-question" onclick="toggleFAQ(6)">
+            <h3 class="text-xl font-medium text-white">6. How quickly can you fill a role?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-6">
+            <div class="space-y-4 text-gray-300">
+              <p>We focus on <strong>quality first</strong>, ensuring candidates are:</p>
+              <ul class="list-disc pl-5 space-y-3">
+                <li>Highly qualified and credentialed</li>
+                <li>A strong fit for your organization's culture</li>
+                <li>Compliant with all regulatory requirements</li>
+                <li>Ready to contribute immediately</li>
+              </ul>
+              <div class="mt-6 p-6 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 border border-accent-gold/20">
+                <p class="font-medium gradient-text">Our Approach:</p>
+                <p class="mt-3">While we prioritize quality over speed, we leverage our extensive network and proactive sourcing strategies to fill roles efficiently. Typical timeframes:</p>
+                <ul class="list-disc pl-5 mt-4 space-y-2">
+                  <li><strong>Direct Hire:</strong> 1-2 weeks for candidate presentation</li>
+                  <li><strong>Standard Package:</strong> 2-4 weeks for fully vetted candidates</li>
+                  <li><strong>Premium Package:</strong> 3-6 weeks for complete placement</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 7 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
+          <div class="faq-question" onclick="toggleFAQ(7)">
+            <h3 class="text-xl font-medium text-white">7. Do you work with small facilities or only large organizations?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-7">
+            <div class="space-y-6 text-gray-300">
+              <p>We work with <strong>organizations of all sizes</strong> — from small clinics to large healthcare systems.</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                <div class="text-center p-6 bg-blue-900/30 border border-blue-500/30">
+                  <i class="fas fa-clinic-medical text-3xl text-accent-gold mb-4"></i>
+                  <p class="font-medium text-white">Small Clinics</p>
+                  <p class="text-sm text-gray-400 mt-2">Individual practices & specialty centers</p>
+                </div>
+                <div class="text-center p-6 bg-blue-900/30 border border-blue-500/30">
+                  <i class="fas fa-hospital text-3xl text-accent-gold mb-4"></i>
+                  <p class="font-medium text-white">Medium Facilities</p>
+                  <p class="text-sm text-gray-400 mt-2">Community hospitals & multi-location practices</p>
+                </div>
+                <div class="text-center p-6 bg-blue-900/30 border border-blue-500/30">
+                  <i class="fas fa-city text-3xl text-accent-gold mb-4"></i>
+                  <p class="font-medium text-white">Large Systems</p>
+                  <p class="text-sm text-gray-400 mt-2">Hospital networks & healthcare corporations</p>
+                </div>
+              </div>
+              <div class="mt-6 p-6 bg-gradient-to-r from-accent-gold/10 to-light-gold/5 border border-accent-gold/20">
+                <p class="font-medium gradient-text">Our Goal:</p>
+                <p class="mt-3">To form an alliance with your team, providing relief from the workload, strengthening your hiring process, and helping you secure the right talent with confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 8 -->
+        <div class="faq-item" data-aos="fade-up" data-aos-delay="700">
+          <div class="faq-question" onclick="toggleFAQ(8)">
+            <h3 class="text-xl font-medium text-white">8. How do we get started?</h3>
+            <span class="faq-icon"><i class="fas fa-chevron-down"></i></span>
+          </div>
+          <div class="faq-answer" id="faq-answer-8">
+            <div class="space-y-8 text-gray-300">
+              <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="text-center p-8 bg-blue-900/30 border border-blue-500/30">
+                  <div class="w-12 h-12 bg-accent-gold text-dark-bg rounded-0 flex items-center justify-center text-xl font-medium mx-auto mb-6">1</div>
+                  <h4 class="font-medium gradient-text text-lg mb-4">Provide Details</h4>
+                  <p class="text-sm text-gray-400">Share information about your staffing need (role, location, duration, requirements)</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="text-center p-8 bg-blue-900/30 border border-blue-500/30">
+                  <div class="w-12 h-12 bg-accent-gold text-dark-bg rounded-0 flex items-center justify-center text-xl font-medium mx-auto mb-6">2</div>
+                  <h4 class="font-medium gradient-text text-lg mb-4">We Source & Screen</h4>
+                  <p class="text-sm text-gray-400">We proactively source, screen, and credential qualified candidates</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="text-center p-8 bg-blue-900/30 border border-blue-500/30">
+                  <div class="w-12 h-12 bg-accent-gold text-dark-bg rounded-0 flex items-center justify-center text-xl font-medium mx-auto mb-6">3</div>
+                  <h4 class="font-medium gradient-text text-lg mb-4">Guide Placement</h4>
+                  <p class="text-sm text-gray-400">We guide you through interviews, selection, and successful placement</p>
+                </div>
+              </div>
+              
+              <div class="text-center mt-12">
+                <a href="contact.html" class="btn-gold inline-block px-12 py-6 text-lg">
+                  <i class="fas fa-calendar-check mr-3"></i>Schedule a Consultation
+                </a>
+                <p class="text-gray-400 mt-6">Or contact us directly at <a href="mailto:info@trinity-hts.com" class="gradient-text underline hover:opacity-80">info@trinity-hts.com</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- CTA Section -->
+  <section class="cta-section py-20 px-6">
+    <div class="max-w-6xl mx-auto text-center relative z-10">
+      <h2 class="text-4xl md:text-5xl font-light gradient-text mb-8" data-aos="fade-up">
+        Ready to Streamline Your Healthcare Staffing?
+      </h2>
+      <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto leading-relaxed" data-aos="fade-up" data-aos-delay="200">
+        Join hundreds of healthcare facilities that trust Trinity HTS for their staffing needs.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center" data-aos="fade-up" data-aos-delay="400">
+        <a href="contact.html" class="btn-gold px-12 py-6">
+          <i class="fas fa-phone-alt mr-3"></i>Contact Us Today
+        </a>
+        <a href="services.html" class="bg-transparent border border-accent-gold text-accent-gold px-12 py-6 rounded-0 font-medium hover:bg-accent-gold/10 transition-all">
+          <i class="fas fa-info-circle mr-3"></i>View Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Enhanced Footer -->
+  <footer class="py-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <img src="./trinitylogo-.png" alt="Trinity Healthcare Logo" class="w-16 h-16">
+            <div>
+              <!-- Added gradient-text class -->
+              <p class="text-lg font-light tracking-widest gradient-text">TRINITY HEALTHCARE</p>
+              <p class="text-sm font-light tracking-widest gradient-text">TALENT SERVICES</p>
+            </div>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed mb-8">
+            Premium healthcare staffing and talent acquisition services for distinguished medical facilities.
+          </p>
+          <div class="flex space-x-3">
+            <a href="#" class="social-icon">
+              <i class="fab fa-linkedin-in text-gray-400"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fab fa-twitter text-gray-400"></i>
+            </a>
+            <a href="#" class="social-icon">
+              <i class="fab fa-instagram text-gray-400"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="text-sm font-medium tracking-widest text-white mb-8">NAVIGATION</h4>
+          <div class="space-y-4">
+            <a href="index.html" class="nav-link block">Home</a>
+            <a href="services.html" class="nav-link block">Services</a>
+            <a href="about.html" class="nav-link block">About</a>
+            <a href="faq.html" class="nav-link block">FAQ</a>
+            <a href="contact.html" class="nav-link block">Contact</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-sm font-medium tracking-widest text-white mb-8">CONTACT</h4>
+          <div class="space-y-4">
+            <p class="text-gray-400 text-sm">Indianapolis, IN</p>
+            <p class="text-gray-400 text-sm">United States</p>
+            <a href="mailto:info@trinity-hts.com" class="text-gray-400 text-sm hover:text-accent-gold transition-colors">
+              info@trinity-hts.com
+            </a>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-sm font-medium tracking-widest text-white mb-8">NEWSLETTER</h4>
+          <p class="text-gray-400 text-sm mb-6">Subscribe for industry insights and updates.</p>
+          <form class="space-y-4">
+            <input type="email" 
+                   placeholder="Email address" 
+                   class="w-full px-4 py-3 bg-gray-900 border border-gray-800 text-white placeholder-gray-500 focus:outline-none focus:border-accent-gold transition-colors">
+            <button type="submit" class="btn-gold w-full">
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-divider my-12"></div>
+      
+      <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
+        <p class="text-gray-500 text-sm text-center lg:text-left">
+          © 2025 Trinity Healthcare Talent Services. All rights reserved.
+        </p>
+        <div class="flex gap-6">
+          <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Privacy</a>
+          <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Terms</a>
+          <a href="#" class="text-gray-500 text-sm hover:text-gray-400 transition-colors">Accessibility</a>
+        </div>
+        <p class="text-gray-500 text-sm text-center lg:text-left">
+          Developed by <a href="https://ayorindetumininu.github.io/astroman.com/" class="text-gray-400 hover:text-accent-gold transition-colors">ASTRO-TECH</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Premium Preloader
+    window.addEventListener('load', function() {
+      const preloader = document.getElementById('preloader');
+      setTimeout(function() {
+        preloader.style.opacity = '0';
+        preloader.style.visibility = 'hidden';
+        setTimeout(function() {
+          preloader.style.display = 'none';
+        }, 800);
+      }, 1800);
+    });
+
+    // Initialize AOS
+    AOS.init({
+      duration: 1200,
+      once: true,
+      offset: 100,
+      easing: 'ease-out-cubic'
+    });
+
+    // Initialize Allied Health Swiper
+    const alliedSwiper = new Swiper('.allied-swiper', {
+      direction: 'horizontal',
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      speed: 1000,
+      effect: 'fade',
+      fadeEffect: {
+        crossFade: true
+      },
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+    });
+
+    // FAQ Toggle Functionality
+    function toggleFAQ(number) {
+      const answer = document.getElementById('faq-answer-' + number);
+      const item = answer.parentElement;
+      
+      // Toggle current FAQ
+      answer.classList.toggle('active');
+      item.classList.toggle('active');
+      
+      // Close other FAQs
+      const allFaqs = document.querySelectorAll('.faq-item');
+      allFaqs.forEach((faq, index) => {
+        if (index + 1 !== number) {
+          faq.querySelector('.faq-answer').classList.remove('active');
+          faq.classList.remove('active');
+        }
+      });
+    }
+
+    // Mobile menu
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Add scroll effect to header
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('header');
+      if (window.scrollY > 100) {
+        header.style.background = 'rgba(10, 10, 10, 0.98)';
+      } else {
+        header.style.background = 'rgba(10, 10, 10, 0.95)';
+      }
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        if (this.getAttribute('href') === '#') return;
+        
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Auto-open first FAQ
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        toggleFAQ(1);
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
